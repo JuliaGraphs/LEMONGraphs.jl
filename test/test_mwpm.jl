@@ -1,3 +1,28 @@
+@testitem "Weighted perfect matching with excluded edges" begin
+
+using Graphs
+using LEMONGraphs: maxweightedperfectmatching, minweightedperfectmatching
+using Test
+
+g = cycle_graph(4)
+w = Dict(Edge(1, 2) => 0, Edge(2, 3) => 7, Edge(3, 4) => 2)
+
+# Without (1, 4), the zero-weight edge is required for a perfect matching.
+@test maxweightedperfectmatching(g, w) == (2, [2, 1, 4, 3])
+@test minweightedperfectmatching(g, w) == (2, [2, 1, 4, 3])
+
+w[Edge(1, 4)] = 1
+for weights in (w, [w[e] for e in edges(g)])
+    @test maxweightedperfectmatching(g, weights) == (8, [4, 3, 2, 1])
+    @test minweightedperfectmatching(g, weights) == (2, [2, 1, 4, 3])
+end
+
+@test_throws ArgumentError minweightedperfectmatching(g, Dict(Edge(1, 2) => 1))
+@test_throws ArgumentError maxweightedperfectmatching(star_graph(4), [1, 2, 3])
+@test_throws DimensionMismatch maxweightedperfectmatching(g, [1, 2, 3])
+
+end
+
 @testitem "Max Weighted Perfect Matching" begin
 
 using Graphs
