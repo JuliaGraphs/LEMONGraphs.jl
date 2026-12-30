@@ -1,5 +1,10 @@
 # News
 
+## v0.1.3 - 2026-12-29
+
+- Add `minweightedperfectmatching` and exclude edges missing from weight dictionaries.
+- Report infeasible perfect matchings and reject weight vectors of the wrong length.
+
 ## v0.1.2 - 2026-09-09
 
 - Fix maximum-weight perfect matching broken by a change to the parametric map types in LEMON_jll 1.3.6.
